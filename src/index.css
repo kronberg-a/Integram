@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --ease-braun: cubic-bezier(0.22, 1, 0.36, 1);
+  --porcelain-bg: #f5f6f8;
+  --ink: #18191c;
+  --ink-muted: #64748b;
+  --cobalt-violet: #4338ca;
+  --braun-tangerine: #f97316;
+  --precision-teal: #0d9488;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--porcelain-bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overscroll-behavior: none;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Sculpted Ceramic Card */
+.ceramic-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 22px rgba(15, 23, 42, 0.055),
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Frosted Glass Floating Pill Navigation */
+.ceramic-pill-nav {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.09),
+    0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+/* Matte Charcoal Sculpted Primary Button */
+.ceramic-btn-primary {
+  background: #1c1d20;
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow:
+    0 8px 18px rgba(24, 25, 28, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 140ms var(--ease-braun), box-shadow 140ms ease, background-color 150ms ease;
+}
+
+.ceramic-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Braun Precision Ticked Slider */
+.braun-slider-wrap {
+  position: relative;
+  padding-top: 14px;
+}
+
+.braun-slider-ticks {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 2px;
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(100, 116, 139, 0.42) 0px,
+    rgba(100, 116, 139, 0.42) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  pointer-events: none;
+}
+
+input[type='range'].braun-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #dde1e7;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].braun-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #f97316;
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    0 3px 8px rgba(249, 115, 22, 0.38),
+    0 1px 2px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-braun), background-color 200ms ease;
+}
+
+input[type='range'].braun-slider.snapped::-webkit-slider-thumb {
+  background: #0d9488;
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.45);
+}
+
+input[type='range'].braun-slider::-webkit-slider-thumb:active {
+  transform: scale(1.14);
+}
+
+input[type='range'].braun-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #f97316;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(249, 115, 22, 0.38);
+  cursor: pointer;
+}
+
+/* Enlarged Fullscreen Braun Precision Slider */
+.braun-slider-wrap-lg {
+  position: relative;
+  padding-top: 18px;
+}
+
+.braun-slider-wrap-lg .braun-slider-ticks {
+  height: 13px;
+  top: 2px;
+}
+
+input[type='range'].braun-slider-lg {
+  height: 8px;
+}
+
+input[type='range'].braun-slider-lg::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+}
+
+input[type='range'].braun-slider-lg::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+}
+
+/* Smooth entrance animations */
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stepSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes peekNudge {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(-7px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 280ms var(--ease-braun) both;
+}
+
+.animate-step-in {
+  animation: stepSlideIn 260ms var(--ease-braun) both;
+}
+
+.animate-peek-nudge {
+  animation: peekNudge 900ms var(--ease-braun) 400ms 1 both;
+}
+
+.katex-display {
+  margin: 0.35em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+/* Unified Ceramic / Braun Scrollbars (all scrollable views) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.34) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 25, 28, 0.48);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

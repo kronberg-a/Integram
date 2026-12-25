@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#F5F6F8"/>
+  <rect x="36" y="36" width="440" height="440" rx="88" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="6"/>
+  <path d="M104 358 Q220 350 388 122" fill="none" stroke="#4338CA" stroke-width="20" stroke-linecap="round"/>
+  <line x1="156" y1="378" x2="392" y2="196" stroke="#F97316" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="278" cy="284" r="22" fill="#F97316" stroke="#FFFFFF" stroke-width="10"/>
+  <text x="108" y="184" font-family="Inter, system-ui, sans-serif" font-size="96" font-weight="700" fill="#18191C">∫</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "Integram – Analysis, Geometrie, Lineare Algebra & Stochastik",
+  "short_name": "Integram",
+  "description": "Interaktive Offline-Lernapp für Mathe*, Analysis (Calculus 1–3), Geometrie, Lineare Algebra und Stochastik mit animierten Herleitungen, Labs und Beweis-Check.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F6F8",
+  "theme_color": "#F5F6F8",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
